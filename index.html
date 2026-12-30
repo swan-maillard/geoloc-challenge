@@ -6,116 +6,74 @@
     <title>Geoloc Challenge</title>
     <meta
       name="description"
-      content="Six made-up people, one week of GPS traces in Lyon, and eight questions about them. Based on a privacy project we did at INSA Lyon."
+      content="Six made-up people, one week of GPS traces in Lyon, eight questions. See how much a location history gives away."
     />
-    <meta name="theme-color" content="#0D161C" />
+    <meta name="theme-color" content="#191816" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>
-    <a class="skip-link" href="#challenge">Skip to the quiz</a>
-    <header class="page-header">
-      <div class="title-row">
-        <h1>Geoloc Challenge</h1>
-        <a class="code-link" href="https://github.com/swan-maillard/geoloc-challenge">Code on GitHub</a>
-      </div>
-      <p class="intro">
-        How much does a week of GPS traces say about someone? We built this quiz at INSA Lyon in 2024-2025 with real
-        traces. <strong>The six people here don't exist</strong>, a script made up their week.
-      </p>
+    <!-- Makes the drawn lines look like a grease pencil on glossy paper. -->
+    <svg class="defs" width="0" height="0" aria-hidden="true">
+      <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" result="rough" />
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.9" result="holes" />
+        <feComposite in="rough" in2="holes" operator="in" />
+      </filter>
+    </svg>
+
+    <header class="masthead">
+      <h1>Geoloc Challenge</h1>
+      <p><span>Six made-up people, one week of GPS in Lyon. What do their phones give away?</span></p>
     </header>
 
     <main>
-      <section class="explorer" aria-labelledby="explorer-title">
-        <h2 id="explorer-title" class="visually-hidden">Traces on the map</h2>
+      <section class="card" id="quiz" aria-label="Question"></section>
 
-        <div class="stage">
-          <div class="map-wrap">
-            <div id="map" role="region" aria-label="Map of the traces. The places are also listed as buttons in the panel."></div>
-            <p id="map-summary" class="visually-hidden"></p>
-          </div>
-          <div class="playback">
-            <label class="field day-field" for="day">
-              <span class="label">Day</span>
-              <select id="day"></select>
-            </label>
-            <div class="step-buttons">
-              <button type="button" class="button primary" id="play">Play</button>
-              <button type="button" class="button" id="back" aria-label="Back 15 minutes">−15 min</button>
-              <button type="button" class="button" id="forward" aria-label="Forward 15 minutes">+15 min</button>
-            </div>
-            <div class="time-field">
-              <label for="time"><span class="label">Time</span> <output id="time-out" for="time">08:30</output></label>
-              <input type="range" id="time" min="0" max="1439" step="1" value="510" />
-            </div>
-          </div>
-          <div id="live" class="live"></div>
-          <p id="announcer" class="visually-hidden" aria-live="polite"></p>
-        </div>
-
-        <aside class="panel">
-          <section class="block challenge" id="challenge" aria-labelledby="challenge-title" tabindex="-1">
-            <h2 id="challenge-title">Quiz</h2>
-            <div id="quiz"></div>
-          </section>
-
-          <section class="block" aria-labelledby="people-title">
-            <h2 id="people-title">People</h2>
-            <fieldset class="people">
-              <legend class="visually-hidden">Show these people</legend>
-              <div id="people" class="people-grid"></div>
-            </fieldset>
-            <label class="field inline" for="focus-person">
-              <span class="label">In amber</span>
-              <select id="focus-person"></select>
-            </label>
-          </section>
-
-          <section class="block" aria-labelledby="places-title">
-            <h2 id="places-title">Places found for <span id="places-name">Inès</span></h2>
-            <p id="detect-summary" class="note"></p>
-            <ul id="poi-list" class="poi-list"></ul>
-            <div id="poi-details" class="poi-details" hidden></div>
-          </section>
-
-          <section class="block" aria-labelledby="detect-title">
-            <h2 id="detect-title">Stay detection</h2>
-            <p class="note">
-              A stay is when someone remains within D metres for at least T minutes. Stays at the same spot become one
-              place. Try the sliders and see places split or disappear.
-            </p>
-            <div class="slider">
-              <label for="radius"><span class="label">Radius D</span> <output id="radius-out" for="radius"></output></label>
-              <input type="range" id="radius" min="50" max="500" step="25" value="200" />
-            </div>
-            <div class="slider">
-              <label for="minutes"><span class="label">Minimum time T</span> <output id="minutes-out" for="minutes"></output></label>
-              <input type="range" id="minutes" min="5" max="60" step="5" value="20" />
-            </div>
-            <button type="button" class="button small" id="reset-detection">Reset</button>
-          </section>
-        </aside>
+      <section class="photo" aria-label="Map">
+        <div id="map" role="region" aria-label="Aerial photo of Lyon with the trace. The circled places are buttons."></div>
+        <p id="caption" class="caption"></p>
+        <p id="map-summary" class="visually-hidden"></p>
+        <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+        <div id="poi-details" class="place" role="region" aria-label="Place" hidden></div>
       </section>
 
-      <section class="about" aria-labelledby="about-title">
-        <h2 id="about-title">About the project</h2>
-        <p>
-          It was our P-SAT project in fifth year at INSA Lyon, in a team of four, supervised by Antoine Boutet. We used
-          the Priva'Mov dataset: 34.5 million GPS points from 69 volunteers around Lyon, between 2014 and 2016. We kept 10
-          people over 12 days, about 1.1 million points, found the places where they stop, and wrote 16 questions about
-          them.
-        </p>
-        <p>
-          We tested it in the INSA privacy course and showed it to someone from the CNIL (the French data protection
-          authority). They liked it, but told us the real traces could identify the volunteers. In our report we said
-          generated data would fix that, so this version uses six fake people over one week, with the usual problems of
-          a real log: noise, gaps, no signal in the metro and some points a kilometre off.
-        </p>
-        <p>
-          Every dot is only a time and a position. None of the answers is written in the data, you find them by looking at
-          where people sleep, where they go during the day and how fast they move.
-        </p>
+      <section class="strip" aria-label="People">
+        <div id="people" class="frames"></div>
+        <label class="tick"><input type="checkbox" id="others" /> <span>Show the others</span></label>
+        <label class="tick"><input type="checkbox" id="streets" /> <span>Street map</span></label>
+      </section>
+
+      <section class="clock" aria-label="Time">
+        <div class="clock-row">
+          <button type="button" class="play" id="play">Play</button>
+          <fieldset class="days" id="days">
+            <legend class="visually-hidden">Day</legend>
+          </fieldset>
+          <div class="nudge">
+            <button type="button" id="back" aria-label="Back 15 minutes">−15</button>
+            <output id="time-out" for="time">08:30</output>
+            <button type="button" id="forward" aria-label="Forward 15 minutes">+15</button>
+          </div>
+          <div class="rule">
+            <label for="minutes">Circle a place after <output id="minutes-out" for="minutes"></output></label>
+            <input type="range" id="minutes" min="5" max="60" step="5" value="20" />
+            <label for="radius">spent within <output id="radius-out" for="radius"></output></label>
+            <input type="range" id="radius" min="50" max="500" step="25" value="200" />
+          </div>
+        </div>
+        <div class="track">
+          <div id="stays" class="stays" aria-hidden="true"></div>
+          <input type="range" id="time" min="0" max="1439" step="1" value="510" aria-label="Time of day" />
+          <div id="hours" class="hours" aria-hidden="true"></div>
+        </div>
       </section>
     </main>
+
+    <footer>
+      <a href="https://github.com/swan-maillard/geoloc-challenge">Code</a>
+      <a href="https://swan-maillard.github.io/">Swan Maillard</a>
+    </footer>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

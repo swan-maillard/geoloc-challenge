@@ -25,11 +25,11 @@ export const QUESTIONS: Question[] = [
     ],
     answer: "Croix-Rousse, Lyon 4th",
     hints: [
-      "Show Camille on any day and move the time to 3 in the morning.",
-      "Her dot spends every night in the same spot. Click that place to see its area.",
+      "Follow Camille on any day and move the time to 3 in the morning.",
+      "Her dot spends every night in the same spot. Click the circle to see its area.",
     ],
     explanation:
-      "Where a phone spends the night is almost always home. It was also the first question of the original challenge. With a home and a workplace, finding a name is often easy.",
+      "Where a phone spends the night is almost always home. Add a workplace and finding a name is often easy.",
   },
   {
     id: "hugo-sport",
@@ -42,11 +42,11 @@ export const QUESTIONS: Question[] = [
     ],
     answer: "climbing",
     hints: [
-      "Put Hugo in amber and look at the places that aren't home or work.",
+      "Follow Hugo and look at the circles that aren't home or work.",
       "He goes to the same place in Gerland on Wednesday evening and Sunday morning.",
     ],
     explanation:
-      "Going to the same place at the same times usually means a hobby. It also says when the flat is empty. Hugo's phone loses signal on the way because he takes the metro, and that gap is a clue too.",
+      "Going to the same place at the same times usually means a hobby. It also says when the flat is empty.",
   },
   {
     id: "camille-friday",
@@ -60,7 +60,7 @@ export const QUESTIONS: Question[] = [
     answer: "theatre",
     hints: ["Pick Friday and move the time to 21:00.", "She walked a few minutes from home and stayed close to three hours."],
     explanation:
-      "One evening out doesn't say much, but a few months of them show someone's tastes. With the theatre's programme you can even find the play. The original challenge had a question about this same theatre.",
+      "One evening out doesn't say much, but a few months of them show someone's tastes. With the theatre's programme you can even find the play.",
   },
   {
     id: "same-building",
@@ -74,10 +74,10 @@ export const QUESTIONS: Question[] = [
     answer: "hugo+tom",
     hints: [
       "Find where each person spends the night.",
-      "Show everyone at 3 in the morning and look for two dots on top of each other.",
+      "Show the others at 3 in the morning and look for two dots on top of each other.",
     ],
     explanation:
-      "Two homes at the same point usually means flatmates, a couple or neighbours. In the original challenge, we found links between people the same way, by looking at who was at the same place at the same time.",
+      "Two homes at the same point usually means flatmates, a couple or neighbours.",
   },
   {
     id: "bike-commute",
@@ -94,7 +94,7 @@ export const QUESTIONS: Question[] = [
       "One route goes through Parc de la Tête d'Or, where no car, bus or tram can go.",
     ],
     explanation:
-      "Speed alone isn't enough, in town a bike and a car go about as fast. That was a limit of the original, and in our report we suggested looking for routes through parks. That's what gives Inès away here.",
+      "In town a bike and a car go about as fast. The route through the park is what gives Inès away.",
   },
   {
     id: "lea-paris",
@@ -107,11 +107,11 @@ export const QUESTIONS: Question[] = [
     ],
     answer: "train",
     hints: [
-      "Show Léa on Thursday and look at where her trip starts.",
+      "Follow Léa on Thursday and look at where her trip starts.",
       "She waits at a station, then her phone reports close to 300 km/h for more than an hour.",
     ],
     explanation:
-      "Where the trip starts and how fast it goes leave only one answer. The original challenge had a similar question about a trip to Bordeaux.",
+      "It starts at a station and nothing else on the ground goes that fast.",
   },
   {
     id: "saint-jean-photo",
@@ -128,7 +128,7 @@ export const QUESTIONS: Question[] = [
       "Someone else was on Place Saint-Jean that week, but on Wednesday. Only one person was there on Saturday afternoon.",
     ],
     explanation:
-      "A photo has a time and often a position. Comparing it with location traces is enough to find who took it. The original challenge had this question with a real photo of Place Saint-Jean.",
+      "A photo has a time and often a position. Comparing it with location traces is enough to find who took it.",
   },
   {
     id: "speed-camera",
@@ -142,9 +142,9 @@ export const QUESTIONS: Question[] = [
     answer: "malik",
     hints: [
       "Only one of them drives to work. Which way does that car go?",
-      "Pick Tuesday, put the driver in amber and step through 8:00 to 8:10. The panel gives the speed.",
+      "Pick Tuesday, follow the driver and move from 8:00 to 8:10. The caption gives the speed.",
     ],
     explanation:
-      "If a phone logs where you are, it also logs how fast you go. Some car insurers already use this kind of data. The original challenge asked who got a speeding ticket on a given day.",
+      "If a phone logs where you are, it also logs how fast you go. Some car insurers already use this kind of data.",
   },
 ];

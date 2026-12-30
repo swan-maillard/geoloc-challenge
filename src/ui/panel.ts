@@ -41,7 +41,7 @@ function hourChart(poi: Poi): SVGSVGElement {
   const peak = Math.max(...minutes, 1);
   const busiest = minutes.indexOf(peak);
   const width = 336;
-  const height = 132;
+  const height = 86;
   const top = 8;
   const bottom = 22;
   const plot = height - top - bottom;
@@ -100,25 +100,9 @@ export function renderPoiDetails(container: HTMLElement, poi: Poi): void {
       poi.place ? `${KINDS[poi.place.kind]}, ${poi.place.area}` : "No known place within 250 m of this spot.",
     ),
   );
-  container.append(element("p", undefined, `${poi.visits.length} ${poi.visits.length === 1 ? "visit" : "visits"}, ${duration(totalTime(poi))} in total:`));
+  container.append(element("p", "total", `${poi.visits.length} ${poi.visits.length === 1 ? "visit" : "visits"}, ${duration(totalTime(poi))} in total`));
   const visits = element("ul", "visits");
   for (const visit of poi.visits) visits.append(element("li", undefined, visitText(visit)));
   container.append(visits);
   container.append(hourChart(poi));
-  container.append(element("p", "chart-caption", "Minutes spent here per hour of the day, over the whole week."));
-}
-
-export function renderPoiList(list: HTMLElement, pois: Poi[], selected: number | null, onSelect: (id: number) => void): void {
-  list.replaceChildren();
-  const sorted = [...pois].sort((a, b) => totalTime(b) - totalTime(a));
-  for (const poi of sorted) {
-    const item = element("li");
-    const button = element("button", "poi-button");
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(poi.id === selected));
-    button.append(element("span", undefined, capitalise(placeName(poi))), element("span", "hours", duration(totalTime(poi))));
-    button.addEventListener("click", () => onSelect(poi.id));
-    item.append(button);
-    list.append(item);
-  }
 }
