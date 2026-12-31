@@ -6,6 +6,8 @@ export interface Option {
 export interface Question {
   id: string;
   text: string;
+  // How the question is listed in the results.
+  short: string;
   options: Option[];
   answer: string;
   hints: [string, string];
@@ -17,6 +19,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "camille-home",
     text: "Where does Camille live?",
+    short: "Camille's home",
     options: [
       { id: "La Guillotière, Lyon 7th", label: "La Guillotière" },
       { id: "Villeurbanne, near Gratte-Ciel", label: "Villeurbanne, near Gratte-Ciel" },
@@ -25,8 +28,8 @@ export const QUESTIONS: Question[] = [
     ],
     answer: "Croix-Rousse, Lyon 4th",
     hints: [
-      "Follow Camille on any day and move the time to 3 in the morning.",
-      "Her dot spends every night in the same spot. Click the circle to see its area.",
+      "Move the time to 3 in the morning, on any day.",
+      "She spends every night at the same stop. Select it on the map to see its area.",
     ],
     explanation:
       "Where a phone spends the night is almost always home. Add a workplace and finding a name is often easy.",
@@ -34,6 +37,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "hugo-sport",
     text: "Which sport does Hugo do?",
+    short: "Hugo's sport",
     options: [
       { id: "swimming", label: "Swimming" },
       { id: "climbing", label: "Climbing" },
@@ -42,7 +46,7 @@ export const QUESTIONS: Question[] = [
     ],
     answer: "climbing",
     hints: [
-      "Follow Hugo and look at the circles that aren't home or work.",
+      "Go through Hugo's week and look for stops that aren't home or work.",
       "He goes to the same place in Gerland on Wednesday evening and Sunday morning.",
     ],
     explanation:
@@ -51,6 +55,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "camille-friday",
     text: "What did Camille do on Friday evening?",
+    short: "Camille's Friday evening",
     options: [
       { id: "cinema", label: "She went to the cinema" },
       { id: "concert hall", label: "She went to a concert" },
@@ -65,6 +70,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "same-building",
     text: "Two of them live in the same building. Who?",
+    short: "Same building",
     options: [
       { id: "ines+lea", label: "Inès and Léa" },
       { id: "camille+malik", label: "Camille and Malik" },
@@ -74,7 +80,7 @@ export const QUESTIONS: Question[] = [
     answer: "hugo+tom",
     hints: [
       "Find where each person spends the night.",
-      "Show the others at 3 in the morning and look for two dots on top of each other.",
+      "Show all six people at 3 in the morning and look for two in the same spot.",
     ],
     explanation:
       "Two homes at the same point usually means flatmates, a couple or neighbours.",
@@ -82,6 +88,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "bike-commute",
     text: "Who cycles to work?",
+    short: "Cycles to work",
     options: [
       { id: "tom", label: "Tom" },
       { id: "ines", label: "Inès" },
@@ -99,6 +106,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "lea-paris",
     text: "How did Léa get to Paris on Thursday?",
+    short: "Léa's trip to Paris",
     options: [
       { id: "car", label: "By car" },
       { id: "train", label: "By train" },
@@ -107,7 +115,7 @@ export const QUESTIONS: Question[] = [
     ],
     answer: "train",
     hints: [
-      "Follow Léa on Thursday and look at where her trip starts.",
+      "Pick Thursday and look at where her trip starts.",
       "She waits at a station, then her phone reports close to 300 km/h for more than an hour.",
     ],
     explanation:
@@ -116,6 +124,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "saint-jean-photo",
     text: "A lost phone has a photo of Place Saint-Jean taken on Saturday at 15:10. Whose phone is it?",
+    short: "Photo on Place Saint-Jean",
     options: [
       { id: "camille", label: "Camille" },
       { id: "ines", label: "Inès" },
@@ -133,6 +142,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "speed-camera",
     text: "A speed camera on the boulevard Laurent-Bonnevay (limit 70 km/h) flashed a car at over 90 km/h on Tuesday, around 8:05. Who was driving?",
+    short: "Speed camera",
     options: [
       { id: "tom", label: "Tom" },
       { id: "hugo", label: "Hugo" },
@@ -142,7 +152,7 @@ export const QUESTIONS: Question[] = [
     answer: "malik",
     hints: [
       "Only one of them drives to work. Which way does that car go?",
-      "Pick Tuesday, follow the driver and move from 8:00 to 8:10. The caption gives the speed.",
+      "Pick Tuesday, then the driver, and move from 8:00 to 8:10. The speed is next to the time.",
     ],
     explanation:
       "If a phone logs where you are, it also logs how fast you go. Some car insurers already use this kind of data.",

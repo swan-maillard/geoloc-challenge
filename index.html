@@ -6,73 +6,87 @@
     <title>Geoloc Challenge</title>
     <meta
       name="description"
-      content="Six made-up people, one week of GPS traces in Lyon, eight questions. See how much a location history gives away."
+      content="One week of phone locations for six made-up people in Lyon. Find out where they live, work and go from their stops on the map."
     />
-    <meta name="theme-color" content="#191816" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>
-    <!-- Makes the drawn lines look like a grease pencil on glossy paper. -->
-    <svg class="defs" width="0" height="0" aria-hidden="true">
-      <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" result="rough" />
-        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.9" result="holes" />
-        <feComposite in="rough" in2="holes" operator="in" />
-      </filter>
-    </svg>
-
-    <header class="masthead">
-      <h1>Geoloc Challenge</h1>
-      <p><span>Six made-up people, one week of GPS in Lyon. What do their phones give away?</span></p>
+    <header class="top">
+      <div class="top-row">
+        <h1>Geoloc Challenge</h1>
+        <a href="https://github.com/swan-maillard/geoloc-challenge" target="_blank" rel="noopener">Code</a>
+      </div>
+      <p>A week of phone locations for six made-up people in Lyon. Find out where they live and work.</p>
     </header>
 
     <main>
-      <section class="card" id="quiz" aria-label="Question"></section>
+      <section class="quiz" id="quiz" aria-label="Question"></section>
 
-      <section class="photo" aria-label="Map">
-        <div id="map" role="region" aria-label="Aerial photo of Lyon with the trace. The circled places are buttons."></div>
-        <p id="caption" class="caption"></p>
-        <p id="map-summary" class="visually-hidden"></p>
+      <section class="map-area" aria-label="Map">
+        <div id="map" role="region" aria-label="Map of Lyon with the day's route. Each numbered stop is a button."></div>
+        <p id="touch-hint" class="touch-hint" hidden>Use two fingers to move the map</p>
         <p id="announcer" class="visually-hidden" aria-live="polite"></p>
-        <div id="poi-details" class="place" role="region" aria-label="Place" hidden></div>
+        <div id="place" class="place" role="region" aria-labelledby="place-name" hidden></div>
       </section>
 
-      <section class="strip" aria-label="People">
-        <div id="people" class="frames"></div>
-        <label class="tick"><input type="checkbox" id="others" /> <span>Show the others</span></label>
-        <label class="tick"><input type="checkbox" id="streets" /> <span>Street map</span></label>
-      </section>
-
-      <section class="clock" aria-label="Time">
-        <div class="clock-row">
-          <button type="button" class="play" id="play">Play</button>
+      <section class="controls" aria-label="Person, day and time">
+        <div class="filters">
+          <label class="person">
+            <span>Person</span>
+            <select id="person"></select>
+          </label>
           <fieldset class="days" id="days">
             <legend class="visually-hidden">Day</legend>
           </fieldset>
-          <div class="nudge">
-            <button type="button" id="back" aria-label="Back 15 minutes">−15</button>
-            <output id="time-out" for="time">08:30</output>
-            <button type="button" id="forward" aria-label="Forward 15 minutes">+15</button>
-          </div>
-          <div class="rule">
-            <label for="minutes">Circle a place after <output id="minutes-out" for="minutes"></output></label>
-            <input type="range" id="minutes" min="5" max="60" step="5" value="20" />
-            <label for="radius">spent within <output id="radius-out" for="radius"></output></label>
-            <input type="range" id="radius" min="50" max="500" step="25" value="200" />
-          </div>
         </div>
-        <div class="track">
-          <div id="stays" class="stays" aria-hidden="true"></div>
-          <input type="range" id="time" min="0" max="1439" step="1" value="510" aria-label="Time of day" />
-          <div id="hours" class="hours" aria-hidden="true"></div>
+
+        <div class="now">
+          <button type="button" class="button play" id="play"></button>
+          <div class="stepper">
+            <button type="button" id="back" aria-label="Back 5 minutes">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg>
+            </button>
+            <output id="time-out" for="time"></output>
+            <button type="button" id="forward" aria-label="Forward 5 minutes">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+            </button>
+          </div>
+          <p id="status" class="status"></p>
+        </div>
+
+        <div class="timeline">
+          <div class="scale" aria-hidden="true">
+            <div id="stop-numbers" class="stop-numbers"></div>
+            <div id="stays" class="stays"></div>
+            <div id="hours" class="hours"></div>
+          </div>
+          <input type="range" id="time" min="0" max="1439" step="1" aria-label="Time of day" />
+        </div>
+
+        <div class="extras">
+          <label class="check"><input type="checkbox" id="others" /> <span>Show all six people</span></label>
+          <div class="method">
+            <button type="button" class="link" id="method-toggle" aria-expanded="false" aria-controls="method">
+              How stops are found
+            </button>
+            <div id="method" class="method-panel" hidden>
+              <p>A stop is a place where the phone stays within a short distance for long enough.</p>
+              <div class="setting">
+                <label for="radius">Distance</label>
+                <output id="radius-out" for="radius"></output>
+                <input type="range" id="radius" min="50" max="500" step="25" value="200" />
+              </div>
+              <div class="setting">
+                <label for="minutes">Shortest stop</label>
+                <output id="minutes-out" for="minutes"></output>
+                <input type="range" id="minutes" min="5" max="60" step="5" value="20" />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
-
-    <footer>
-      <a href="https://github.com/swan-maillard/geoloc-challenge" target="_blank" rel="noopener">Code</a>
-    </footer>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -4,7 +4,7 @@ A privacy awareness challenge from a school project at INSA Lyon. You follow six
 
 Live page: https://swan-maillard.github.io/geoloc-challenge/
 
-![Camille's nights, circled in red on an aerial photo of Lyon](docs/screenshot-map.png)
+![Camille's Monday on a street map of Lyon, with her numbered stops and the first question](docs/screenshot-map.png)
 
 ## The project
 
@@ -16,10 +16,10 @@ We tested it in the fifth-year privacy course at INSA and showed it to someone f
 
 ## What this demo shows
 
-- Black and white aerial photos of Lyon with one person's day drawn on them in red pencil. Pick someone on the film strip (each frame is the line their week draws), pick a day and move the time bar, or press play. A caption says where they are, since when, and how fast they're moving. You can show the other five too, or switch to a street map.
-- Stay-point detection in TypeScript. A stay is a run of fixes within D metres of the first one for at least T minutes. Stays at the same spot less than 30 minutes apart are merged into one visit, and visits within D metres become one place, circled in yellow. D and T are sliders (200 m and 20 min by default), so you can watch places split, merge or vanish.
-- Click a circle to see what's there, the visits and an hourly activity chart.
-- The quiz: 8 questions in the spirit of our 16, from easy (where does Camille live) to harder (who drove past a speed camera at over 90 km/h). Two hints each. After each answer the map goes to the evidence and circles it. A test checks that the person really is there at that time.
+- One person's day on a street map of Lyon, with the stops numbered in order. Pick a person and a day, then move along the timeline or press play. The line next to the time says where they are, since when, or how fast they're moving. You can show all six people at once.
+- Stay-point detection in TypeScript. A stay is a run of fixes within D metres of the first one for at least T minutes. Stays at the same spot less than 30 minutes apart are merged into one visit, and visits within D metres become one place. D and T are sliders under "How stops are found" (200 m and 20 min by default), so you can watch places split, merge or vanish.
+- Click a stop to see what's there, the visits and an hourly activity chart.
+- The quiz: 8 questions in the spirit of our 16, from easy (where does Camille live) to harder (who drove past a speed camera at over 90 km/h). Two hints each. After each answer the map goes to the evidence and labels it. A test checks that the person really is there at that time.
 
 ## Differences with the school version
 
@@ -30,7 +30,7 @@ This page rebuilds the idea. The school version's code is private and its data b
 - Places get their labels from the generator's list of places instead of OpenStreetMap, and there's no StreetView.
 - The questions are new and only use the generated week. Each answer is checked in the tests by working it out from the traces (stays, places, speeds, times), not by reading it from the generator.
 - Everything runs in the browser. There's no API.
-- The aerial photos come from IGN's open tile service and the street map from OpenStreetMap, both turned grey with a CSS filter.
+- The street map comes from OpenStreetMap, softened with a CSS filter.
 
 ## Run it
 
